@@ -704,7 +704,7 @@ class OverstatsPlugin(Star):
                 event.stop_event() 
                 return
 
-        bind_match = re.match(r"^(?:/?(?:大神)?绑定\s+)?(?:/?(?:大神)?绑定)?\s*([^#＃\s]+[#＃]\d+)$", msg)
+        bind_match = re.match(r"^(?:/?(?:大神)?(?:绑定测试|绑定)\s+)?(?:/?(?:大神)?(?:绑定测试|绑定))?\s*([^#＃\s]+[#＃]\d+)$", msg)
         if bind_match:
             clean_bnet_id = bind_match.group(1) # 极其精准地提取真正的战网 ID
             async for result in self.dashen_bind(event, bnet_id=clean_bnet_id):
@@ -716,63 +716,63 @@ class OverstatsPlugin(Star):
         """根据平台返回快速指南"""
         text = """📌 Overstats 快速指南
 
-🔗 ➤ <qqbot-cmd-input text="/绑定 战网ID（区分大小写）" show="绑定" reference="false" />示例：/绑定 Player#12345
-📊 ➤ <qqbot-cmd-input text="/今日总结 " show="今日总结" reference="false" /> ➤ <qqbot-cmd-input text="/本周总结 " show="本周总结" reference="false" />
-📈 ➤ <qqbot-cmd-input text="/大神数据 " show="大神数据" reference="false" /> ➤ <qqbot-cmd-input text="/大神对局 " show="对局" reference="false" />
-💪 ➤ <qqbot-cmd-input text="/快速强度 " show="快速强度" reference="false" /> ➤ <qqbot-cmd-input text="/竞技强度 " show="竞技强度" reference="false" />
-☁️ ➤ <qqbot-cmd-input text="/快速英雄云图 " show="快速云图" reference="false" /> ➤ <qqbot-cmd-input text="/竞技英雄云图 " show="竞技云图" reference="false" />
-📋 全部功能 <qqbot-cmd-input text="/owhelp " show="owhelp" reference="false" />
+🔗 ➤ <qqbot-cmd-input text="/绑定测试 战网ID（区分大小写）" show="绑定测试" reference="false" />示例：/绑定测试 Player#12345
+📊 ➤ <qqbot-cmd-input text="/今日总结测试 " show="今日总结测试" reference="false" /> ➤ <qqbot-cmd-input text="/本周总结测试 " show="本周总结测试" reference="false" />
+📈 ➤ <qqbot-cmd-input text="/大神数据测试 " show="大神数据测试" reference="false" /> ➤ <qqbot-cmd-input text="/大神对局测试 " show="对局测试" reference="false" />
+💪 ➤ <qqbot-cmd-input text="/快速强度测试 " show="快速强度测试" reference="false" /> ➤ <qqbot-cmd-input text="/竞技强度测试 " show="竞技强度测试" reference="false" />
+☁️ ➤ <qqbot-cmd-input text="/快速英雄云图测试 " show="快速云图测试" reference="false" /> ➤ <qqbot-cmd-input text="/竞技英雄云图测试 " show="竞技云图测试" reference="false" />
+📋 全部功能 <qqbot-cmd-input text="/owhelp测试 " show="owhelp测试" reference="false" />
 
 💡 必须@机器人，不能复制纯文本识别不到"""
         return self._format_markdown_by_platform(event, text)
 
-    @filter.command("快速指南", alias={'快捷指令'})
+    @filter.command("快速指南测试", alias={'快捷指令测试'})
     async def quick_guide_command(self, event: AstrMessageEvent):
         """独立快速指南指令"""
         quick_guide = self._get_quick_guide(event)
         yield event.plain_result(quick_guide)
 
-    @filter.command("所有指令", alias={'别称'})
+    @filter.command("所有指令测试", alias={'别称测试'})
     async def show_aliases(self, event: AstrMessageEvent):
         """展示所有插件指令及其别称"""
         text = """📋 **【Overstats 指令及别称大全】**
 
 🔹 **基础与绑定类：**
-• <qqbot-cmd-input text="/owhelp " show="owhelp" reference="false" /> (别称：<qqbot-cmd-input text="/ow菜单 " show="ow菜单" reference="false" />, <qqbot-cmd-input text="/ow帮助 " show="ow帮助" reference="false" />, <qqbot-cmd-input text="/OW帮助 " show="OW帮助" reference="false" />, <qqbot-cmd-input text="/help " show="help" reference="false" />)
-• <qqbot-cmd-input text="/所有指令 " show="所有指令" reference="false" /> (别称：<qqbot-cmd-input text="/别称 " show="别称" reference="false" />)
-• <qqbot-cmd-input text="/大神绑定 " show="大神绑定" reference="false" /> (别称：<qqbot-cmd-input text="/绑定 " show="绑定" reference="false" />)
+• <qqbot-cmd-input text="/owhelp测试 " show="owhelp测试" reference="false" /> (别称：<qqbot-cmd-input text="/ow菜单测试 " show="ow菜单测试" reference="false" />, <qqbot-cmd-input text="/ow帮助测试 " show="ow帮助测试" reference="false" />, <qqbot-cmd-input text="/OW帮助测试 " show="OW帮助测试" reference="false" />, <qqbot-cmd-input text="/help测试 " show="help测试" reference="false" />)
+• <qqbot-cmd-input text="/所有指令测试 " show="所有指令测试" reference="false" /> (别称：<qqbot-cmd-input text="/别称测试 " show="别称测试" reference="false" />)
+• <qqbot-cmd-input text="/大神绑定测试 " show="大神绑定测试" reference="false" /> (别称：<qqbot-cmd-input text="/绑定测试 " show="绑定测试" reference="false" />)
 
 🔹 **数据查询类：**
-• <qqbot-cmd-input text="/大神数据 " show="大神数据" reference="false" /> (别称：<qqbot-cmd-input text="/详情卡片 " show="详情卡片" reference="false" />, <qqbot-cmd-input text="/战绩查询 " show="战绩查询" reference="false" />, <qqbot-cmd-input text="/数据 " show="数据" reference="false" />)
-• <qqbot-cmd-input text="/大神对局 " show="大神对局" reference="false" /> (别称：<qqbot-cmd-input text="/最近对局 " show="最近对局" reference="false" />, <qqbot-cmd-input text="/战绩 " show="战绩" reference="false" />, <qqbot-cmd-input text="/对局 " show="对局" reference="false" />)
-• <qqbot-cmd-input text="/单局详细 " show="单局详细" reference="false" /> (别称：<qqbot-cmd-input text="/单局 " show="单局" reference="false" />)
-• <qqbot-cmd-input text="/同玩查询 " show="同玩查询" reference="false" /> (别称：<qqbot-cmd-input text="/开黑胜率 " show="开黑胜率" reference="false" />)
+• <qqbot-cmd-input text="/大神数据测试 " show="大神数据测试" reference="false" /> (别称：<qqbot-cmd-input text="/详情卡片测试 " show="详情卡片测试" reference="false" />, <qqbot-cmd-input text="/战绩查询测试 " show="战绩查询测试" reference="false" />, <qqbot-cmd-input text="/数据测试 " show="数据测试" reference="false" />)
+• <qqbot-cmd-input text="/大神对局测试 " show="大神对局测试" reference="false" /> (别称：<qqbot-cmd-input text="/最近对局测试 " show="最近对局测试" reference="false" />, <qqbot-cmd-input text="/战绩测试 " show="战绩测试" reference="false" />, <qqbot-cmd-input text="/对局测试 " show="对局测试" reference="false" />)
+• <qqbot-cmd-input text="/单局详细测试 " show="单局详细测试" reference="false" /> (别称：<qqbot-cmd-input text="/单局测试 " show="单局测试" reference="false" />)
+• <qqbot-cmd-input text="/同玩查询测试 " show="同玩查询测试" reference="false" /> (别称：<qqbot-cmd-input text="/开黑胜率测试 " show="开黑胜率测试" reference="false" />)
 
 🔹 **总结类：**
-• <qqbot-cmd-input text="/今日总结 " show="今日总结" reference="false" /> (别称：<qqbot-cmd-input text="/今日 " show="今日" reference="false" />, <qqbot-cmd-input text="/今日数据 " show="今日数据" reference="false" />)
-• <qqbot-cmd-input text="/昨日总结 " show="昨日总结" reference="false" /> (别称：<qqbot-cmd-input text="/昨日 " show="昨日" reference="false" />, <qqbot-cmd-input text="/昨日数据 " show="昨日数据" reference="false" />, <qqbot-cmd-input text="/昨天数据 " show="昨天数据" reference="false" />, <qqbot-cmd-input text="/昨天 " show="昨天" reference="false" />)
-• <qqbot-cmd-input text="/周度总结 " show="周度总结" reference="false" /> (别称：<qqbot-cmd-input text="/本周总结 " show="本周总结" reference="false" />, <qqbot-cmd-input text="/本周数据 " show="本周数据" reference="false" />, <qqbot-cmd-input text="/本周 " show="本周" reference="false" />)
+• <qqbot-cmd-input text="/今日总结测试 " show="今日总结测试" reference="false" /> (别称：<qqbot-cmd-input text="/今日测试 " show="今日测试" reference="false" />, <qqbot-cmd-input text="/今日数据测试 " show="今日数据测试" reference="false" />)
+• <qqbot-cmd-input text="/昨日总结测试 " show="昨日总结测试" reference="false" /> (别称：<qqbot-cmd-input text="/昨日测试 " show="昨日测试" reference="false" />, <qqbot-cmd-input text="/昨日数据测试 " show="昨日数据测试" reference="false" />, <qqbot-cmd-input text="/昨天数据测试 " show="昨天数据测试" reference="false" />, <qqbot-cmd-input text="/昨天测试 " show="昨天测试" reference="false" />)
+• <qqbot-cmd-input text="/周度总结测试 " show="周度总结测试" reference="false" /> (别称：<qqbot-cmd-input text="/本周总结测试 " show="本周总结测试" reference="false" />, <qqbot-cmd-input text="/本周数据测试 " show="本周数据测试" reference="false" />, <qqbot-cmd-input text="/本周测试 " show="本周测试" reference="false" />)
 
 🔹 **图表与排行类：**
-• <qqbot-cmd-input text="/历史段位 " show="历史段位" reference="false" /> (别称：<qqbot-cmd-input text="/历届段位 " show="历届段位" reference="false" />)
-• <qqbot-cmd-input text="/快速强度 " show="快速强度" reference="false" /> (别称：<qqbot-cmd-input text="/快速强度指数 " show="快速强度指数" reference="false" />)
-• <qqbot-cmd-input text="/竞技强度 " show="竞技强度" reference="false" /> (别称：<qqbot-cmd-input text="/竞技强度指数 " show="竞技强度指数" reference="false" />)
-• <qqbot-cmd-input text="/快速英雄云图 " show="快速英雄云图" reference="false" /> (别称：<qqbot-cmd-input text="/快速云图 " show="快速云图" reference="false" />)
-• <qqbot-cmd-input text="/竞技英雄云图 " show="竞技英雄云图" reference="false" /> (别称：<qqbot-cmd-input text="/竞技云图 " show="竞技云图" reference="false" />)
-• <qqbot-cmd-input text="/省榜 " show="省榜" reference="false" /> (别称：<qqbot-cmd-input text="/排行 " show="排行" reference="false" />)
-• <qqbot-cmd-input text="/绝活榜 " show="绝活榜" reference="false" /> (别称：<qqbot-cmd-input text="/英雄省榜 " show="英雄省榜" reference="false" />)
-• <qqbot-cmd-input text="/banpick " show="banpick" reference="false" /> (别称：<qqbot-cmd-input text="/全英雄排行 " show="全英雄排行" reference="false" />)
+• <qqbot-cmd-input text="/历史段位测试 " show="历史段位测试" reference="false" /> (别称：<qqbot-cmd-input text="/历届段位测试 " show="历届段位测试" reference="false" />)
+• <qqbot-cmd-input text="/快速强度测试 " show="快速强度测试" reference="false" /> (别称：<qqbot-cmd-input text="/快速强度指数测试 " show="快速强度指数测试" reference="false" />)
+• <qqbot-cmd-input text="/竞技强度测试 " show="竞技强度测试" reference="false" /> (别称：<qqbot-cmd-input text="/竞技强度指数测试 " show="竞技强度指数测试" reference="false" />)
+• <qqbot-cmd-input text="/快速英雄云图测试 " show="快速英雄云图测试" reference="false" /> (别称：<qqbot-cmd-input text="/快速云图测试 " show="快速云图测试" reference="false" />)
+• <qqbot-cmd-input text="/竞技英雄云图测试 " show="竞技英雄云图测试" reference="false" /> (别称：<qqbot-cmd-input text="/竞技云图测试 " show="竞技云图测试" reference="false" />)
+• <qqbot-cmd-input text="/省榜测试 " show="省榜测试" reference="false" /> (别称：<qqbot-cmd-input text="/排行测试 " show="排行测试" reference="false" />)
+• <qqbot-cmd-input text="/绝活榜测试 " show="绝活榜测试" reference="false" /> (别称：<qqbot-cmd-input text="/英雄省榜测试 " show="英雄省榜测试" reference="false" />)
+• <qqbot-cmd-input text="/banpick测试 " show="banpick测试" reference="false" /> (别称：<qqbot-cmd-input text="/全英雄排行测试 " show="全英雄排行测试" reference="false" />)
 
 🔹 **游戏资讯类：**
-• <qqbot-cmd-input text="/威能 " show="威能" reference="false" />, <qqbot-cmd-input text="/ow英雄 " show="ow英雄" reference="false" />, <qqbot-cmd-input text="/获取段位分布 " show="获取段位分布" reference="false" />, <qqbot-cmd-input text="/mappick " show="mappick" reference="false" />, <qqbot-cmd-input text="/皮肤搜索 " show="皮肤搜索" reference="false" />
-• <qqbot-cmd-input text="/商店 " show="商店" reference="false" /> (别称：<qqbot-cmd-input text="/ow商店 " show="ow商店" reference="false" />)
-• <qqbot-cmd-input text="/ow赛事 " show="ow赛事" reference="false" /> (别称：<qqbot-cmd-input text="/赛事 " show="赛事" reference="false" />)
-• <qqbot-cmd-input text="/ow活动 " show="ow活动" reference="false" /> (别称：<qqbot-cmd-input text="/活动 " show="活动" reference="false" />)
-• <qqbot-cmd-input text="/ow更新 " show="ow更新" reference="false" /> (别称：<qqbot-cmd-input text="/版本更新 " show="版本更新" reference="false" />)"""
+• <qqbot-cmd-input text="/威能测试 " show="威能测试" reference="false" />, <qqbot-cmd-input text="/ow英雄测试 " show="ow英雄测试" reference="false" />, <qqbot-cmd-input text="/获取段位分布测试 " show="获取段位分布测试" reference="false" />, <qqbot-cmd-input text="/mappick测试 " show="mappick测试" reference="false" />, <qqbot-cmd-input text="/皮肤搜索测试 " show="皮肤搜索测试" reference="false" />
+• <qqbot-cmd-input text="/商店测试 " show="商店测试" reference="false" /> (别称：<qqbot-cmd-input text="/ow商店测试 " show="ow商店测试" reference="false" />)
+• <qqbot-cmd-input text="/ow赛事测试 " show="ow赛事测试" reference="false" /> (别称：<qqbot-cmd-input text="/赛事测试 " show="赛事测试" reference="false" />)
+• <qqbot-cmd-input text="/ow活动测试 " show="ow活动测试" reference="false" /> (别称：<qqbot-cmd-input text="/活动测试 " show="活动测试" reference="false" />)
+• <qqbot-cmd-input text="/ow更新测试 " show="ow更新测试" reference="false" /> (别称：<qqbot-cmd-input text="/版本更新测试 " show="版本更新测试" reference="false" />)"""
         
         yield event.plain_result(self._format_markdown_by_platform(event, text))
 
-    @filter.command("多图测试")
+    @filter.command("多图测试测试")
     async def multi_image_test(self, event: AstrMessageEvent):
         imgs_list = []
         for img_name in ["test1.png", "test2.png", "test3.png"]:
@@ -791,31 +791,31 @@ class OverstatsPlugin(Star):
         async for r in self._send_multiple_images_result(event, imgs_list):
             yield r
 
-    @filter.command("owhelp", alias={'ow菜单', 'ow帮助', 'OW帮助', 'help'})
+    @filter.command("owhelp测试", alias={'ow菜单测试', 'ow帮助测试', 'OW帮助测试', 'help测试'})
     async def ow_help(self, event: AstrMessageEvent):
         help_text = """📌 Overstats 查询菜单
-🔗 ➤ <qqbot-cmd-input text="/绑定 战网ID（区分大小写）" show="绑定" reference="false" />示例：/绑定 Player#12345
-📋 ➤ <qqbot-cmd-input text="/今日总结 " show="今日" reference="false" /> ➤ <qqbot-cmd-input text="/昨日总结 " show="昨日" reference="false" /> ➤ <qqbot-cmd-input text="/周度总结 " show="本周" reference="false" />
-📊 ➤ <qqbot-cmd-input text="/大神数据 " show="大神数据" reference="false" /> ➤ <qqbot-cmd-input text="/大神对局 " show="大神对局" reference="false" /> ➤ <qqbot-cmd-input text="/单局详细 " show="单局详细" reference="false" />「数字」可加 锐评关/全员关
-📈 ➤ <qqbot-cmd-input text="/快速强度 " show="快速强度" reference="false" />「可选对局数」 ➤ <qqbot-cmd-input text="/竞技强度 " show="竞技强度" reference="false" />「可选对局数」 ➤ <qqbot-cmd-input text="/获取段位分布 " show="获取段位分布" reference="false" />「可选 快速/竞技 段位」
-🗺️ ➤ <qqbot-cmd-input text="/快速英雄云图 " show="快速云图" reference="false" /> ➤ <qqbot-cmd-input text="/竞技英雄云图 " show="竞技云图" reference="false" />
-🏆 ➤ <qqbot-cmd-input text="/省榜 " show="省榜" reference="false" />「省份」「位置」 ➤ <qqbot-cmd-input text="/绝活榜 " show="绝活榜" reference="false" />「省份」「英雄」可加 开放
-⚔️ ➤ <qqbot-cmd-input text="/威能 " show="威能" reference="false" />「英雄名」 ➤ <qqbot-cmd-input text="/ow英雄 " show="ow 英雄" reference="false" />「英雄名」可加 快速/竞技 段位 ➤ <qqbot-cmd-input text="/banpick " show="banpick" reference="false" />「可选 快速/竞技 段位」 ➤ <qqbot-cmd-input text="/mappick " show="mappick" reference="false" />
-🌍 ➤ <qqbot-cmd-input text="/同玩查询 " show="同玩查询" reference="false" />「ID1」「ID2」 ➤ <qqbot-cmd-input text="/商店 " show="商店" reference="false" /> ➤ <qqbot-cmd-input text="/皮肤搜索 " show="皮肤搜索" reference="false" /> ➤ <qqbot-cmd-input text="/ow赛事 " show="ow 赛事" reference="false" />
-📰 ➤ <qqbot-cmd-input text="/ow更新 " show="ow更新" reference="false" />「latest/small/big」
+🔗 ➤ <qqbot-cmd-input text="/绑定测试 战网ID（区分大小写）" show="绑定测试" reference="false" />示例：/绑定测试 Player#12345
+📋 ➤ <qqbot-cmd-input text="/今日总结测试 " show="今日测试" reference="false" /> ➤ <qqbot-cmd-input text="/昨日总结测试 " show="昨日测试" reference="false" /> ➤ <qqbot-cmd-input text="/周度总结测试 " show="本周测试" reference="false" />
+📊 ➤ <qqbot-cmd-input text="/大神数据测试 " show="大神数据测试" reference="false" /> ➤ <qqbot-cmd-input text="/大神对局测试 " show="大神对局测试" reference="false" /> ➤ <qqbot-cmd-input text="/单局详细测试 " show="单局详细测试" reference="false" />「数字」可加 锐评关/全员关
+📈 ➤ <qqbot-cmd-input text="/快速强度测试 " show="快速强度测试" reference="false" />「可选对局数」 ➤ <qqbot-cmd-input text="/竞技强度测试 " show="竞技强度测试" reference="false" />「可选对局数」 ➤ <qqbot-cmd-input text="/获取段位分布测试 " show="获取段位分布测试" reference="false" />「可选 快速/竞技 段位」
+🗺️ ➤ <qqbot-cmd-input text="/快速英雄云图测试 " show="快速云图测试" reference="false" /> ➤ <qqbot-cmd-input text="/竞技英雄云图测试 " show="竞技云图测试" reference="false" />
+🏆 ➤ <qqbot-cmd-input text="/省榜测试 " show="省榜测试" reference="false" />「省份」「位置」 ➤ <qqbot-cmd-input text="/绝活榜测试 " show="绝活榜测试" reference="false" />「省份」「英雄」可加 开放
+⚔️ ➤ <qqbot-cmd-input text="/威能测试 " show="威能测试" reference="false" />「英雄名」 ➤ <qqbot-cmd-input text="/ow英雄测试 " show="ow 英雄测试" reference="false" />「英雄名」可加 快速/竞技 段位 ➤ <qqbot-cmd-input text="/banpick测试 " show="banpick测试" reference="false" />「可选 快速/竞技 段位」 ➤ <qqbot-cmd-input text="/mappick测试 " show="mappick测试" reference="false" />
+🌍 ➤ <qqbot-cmd-input text="/同玩查询测试 " show="同玩查询测试" reference="false" />「ID1」「ID2」 ➤ <qqbot-cmd-input text="/商店测试 " show="商店测试" reference="false" /> ➤ <qqbot-cmd-input text="/皮肤搜索测试 " show="皮肤搜索测试" reference="false" /> ➤ <qqbot-cmd-input text="/ow赛事测试 " show="ow 赛事测试" reference="false" />
+📰 ➤ <qqbot-cmd-input text="/ow更新测试 " show="ow更新测试" reference="false" />「latest/small/big」
 🎁 ➤ 段位关键词：青铜/白银/黄金/白金/钻石/大师/宗师/英杰
-💡 发送 <qqbot-cmd-input text="/别称 " show="别称" reference="false" /> 可查看所有指令对应别称列表。"""
+💡 发送 <qqbot-cmd-input text="/别称测试 " show="别称测试" reference="false" /> 可查看所有指令对应别称列表。"""
         
         yield event.plain_result(self._format_markdown_by_platform(event, help_text))
 
-    @filter.command("大神绑定", alias={'绑定'})
+    @filter.command("大神绑定测试", alias={'绑定测试'})
     async def dashen_bind(self, event: AstrMessageEvent, bnet_id: str):
         user_id = event.get_sender_id()
         
         new_bind_id = bnet_id.strip()
         
         if not new_bind_id or ("#" not in new_bind_id and "＃" not in new_bind_id):
-            yield self._plain_error_result(event, "❌ 绑定失败！请输入规范战网 ID，严格区分大小写\n格式：/绑定 战网ID，示例：/绑定 Player#12345")
+            yield self._plain_error_result(event, "❌ 绑定失败！请输入规范战网 ID，严格区分大小写\n格式：/绑定测试 战网ID，示例：/绑定测试 Player#12345")
             return
         
         old_bind_id = await self._get_user_bind_id(user_id)
@@ -826,11 +826,11 @@ class OverstatsPlugin(Star):
         else:
             yield event.plain_result(f"✅ 更新绑定成功！已将您的战网账号从【{old_bind_id}】更新为【{new_bind_id}】")
 
-    @filter.command("今日总结", alias={'今日', '今日数据'})
+    @filter.command("今日总结测试", alias={'今日测试', '今日数据测试'})
     async def dashen_today(self, event: AstrMessageEvent, bnet_id: str = ""):
         target_id = await self._get_bnet_id(event, bnet_id)
         if not target_id:
-            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/今日总结 Player#12345\n或先使用 /绑定 战网ID，示例：/绑定 Player#12345")
+            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/今日总结测试 Player#12345\n或先使用 /绑定测试 战网ID，示例：/绑定测试 Player#12345")
             return
 
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"⏳ 正在计算 {target_id} 的今日战绩总结...")
@@ -867,11 +867,11 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("昨日总结", alias={'昨日', '昨日数据', '昨天数据', '昨天'})
+    @filter.command("昨日总结测试", alias={'昨日测试', '昨日数据测试', '昨天数据测试', '昨天测试'})
     async def dashen_yesterday(self, event: AstrMessageEvent, bnet_id: str = "", _skip_status_prompt: bool = False):
         target_id = await self._get_bnet_id(event, bnet_id)
         if not target_id:
-            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/昨日总结 Player#12345\n或先使用 /绑定 战网ID，示例：/绑定 Player#12345")
+            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/昨日总结测试 Player#12345\n或先使用 /绑定测试 战网ID，示例：/绑定测试 Player#12345")
             return
         prompt_token = None
         _maintenance_stop = False
@@ -899,11 +899,11 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("周度总结", alias={'本周总结', '本周数据', '本周'})
+    @filter.command("周度总结测试", alias={'本周总结测试', '本周数据测试', '本周测试'})
     async def dashen_week(self, event: AstrMessageEvent, bnet_id: str = ""):
         target_id = await self._get_bnet_id(event, bnet_id)
         if not target_id:
-            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/周度总结 Player#12345\n或先使用 /绑定 战网ID，示例：/绑定 Player#12345")
+            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/周度总结测试 Player#12345\n或先使用 /绑定测试 战网ID，示例：/绑定测试 Player#12345")
             return
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"📊 正在生成 {target_id} 的本周战绩大数据总结...")
         if status_text:
@@ -926,12 +926,12 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("大神数据", alias={'详情卡片', '战绩查询', '数据'})
+    @filter.command("大神数据测试", alias={'详情卡片测试', '战绩查询测试', '数据测试'})
     async def dashen_profile(self, event: AstrMessageEvent, arg1: str = "", arg2: str = ""):
         bnet_id, mode = self._parse_profile_args(arg1, arg2)
         target_id = await self._get_bnet_id(event, bnet_id)
         if not target_id:
-            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/大神数据 Player#12345\n或先使用 /绑定 战网ID，示例：/绑定 Player#12345")
+            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/大神数据测试 Player#12345\n或先使用 /绑定测试 战网ID，示例：/绑定测试 Player#12345")
             return
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"🔍 正在生成 {target_id} 的玩家详情...")
         if status_text:
@@ -954,11 +954,11 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("大神对局", alias={'最近对局', '战绩', '对局'})
+    @filter.command("大神对局测试", alias={'最近对局测试', '战绩测试', '对局测试'})
     async def dashen_match(self, event: AstrMessageEvent, bnet_id: str = ""):
         target_id = await self._get_bnet_id(event, bnet_id)
         if not target_id:
-            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/大神对局 Player#12345\n或先使用 /绑定 战网ID，示例：/绑定 Player#12345")
+            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/大神对局测试 Player#12345\n或先使用 /绑定测试 战网ID，示例：/绑定测试 Player#12345")
             return
 
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"📊 正在拉取 {target_id} 的最近对局...")
@@ -982,7 +982,7 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("单局详细", alias={'单局'})
+    @filter.command("单局详细测试", alias={'单局测试'})
     async def dashen_match_detail(self, event: AstrMessageEvent, arg1: str = "", arg2: str = "", arg3: str = ""):
         # 先识别中文关键词：锐评关 / 全员关 / 锐评（默认即锐评，可显式给）
         positional, kw = self._extract_keywords([arg1, arg2, arg3])
@@ -1006,7 +1006,7 @@ class OverstatsPlugin(Star):
 
         target_id = await self._get_bnet_id(event, bnet_id)
         if not target_id:
-            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/单局详细 1 Player#12345\n或先使用 /绑定 战网ID，示例：/绑定 Player#12345")
+            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/单局详细测试 1 Player#12345\n或先使用 /绑定测试 战网ID，示例：/绑定测试 Player#12345")
             return
 
         # 提示文案：关闭锐评时告知用户本次更快
@@ -1104,7 +1104,7 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("历史段位", alias={'历届段位'})
+    @filter.command("历史段位测试", alias={'历届段位测试'})
     async def dashen_rank_history(self, event: AstrMessageEvent, arg1: str = "", arg2: str = ""):
         # /历史段位            /历史段位 Player#12345
         # /历史段位 15 22（起始赛季 终止赛季）       /历史段位 Player#12345 15 22
@@ -1119,7 +1119,7 @@ class OverstatsPlugin(Star):
 
         target_id = await self._get_bnet_id(event, bnet_id)
         if not target_id:
-            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/历史段位 Player#12345\n或先使用 /绑定 战网ID，示例：/绑定 Player#12345\n可选附加 起始 终止 赛季，如 /历史段位 Player#12345 15 22")
+            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/历史段位测试 Player#12345\n或先使用 /绑定测试 战网ID，示例：/绑定测试 Player#12345\n可选附加 起始 终止 赛季，如 /历史段位测试 Player#12345 15 22")
             return
 
         season_hint = ""
@@ -1157,7 +1157,7 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("同玩查询", alias={'开黑胜率'})
+    @filter.command("同玩查询测试", alias={'开黑胜率测试'})
     async def dashen_sameplay(self, event: AstrMessageEvent, p1: str, p2: str):
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"👥 正在分析 {p1} 与 {p2} 的同玩胜率...")
         if status_text:
@@ -1181,7 +1181,7 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("快速强度", alias={'快速强度指数'})
+    @filter.command("快速强度测试", alias={'快速强度指数测试'})
     async def quick_strength(self, event: AstrMessageEvent, arg1: str = "", arg2: str = ""):
         # /快速强度            /快速强度 Player#12345         /快速强度 8（对局数3-12）
         # /快速强度 Player#12345 8
@@ -1196,7 +1196,7 @@ class OverstatsPlugin(Star):
 
         target_id = await self._get_bnet_id(event, bnet_id)
         if not target_id:
-            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/快速强度 Player#12345\n或先使用 /绑定 战网ID，示例：/绑定 Player#12345\n可选附加对局数（3-12），如 /快速强度 Player#12345 8")
+            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/快速强度测试 Player#12345\n或先使用 /绑定测试 战网ID，示例：/绑定测试 Player#12345\n可选附加对局数（3-12），如 /快速强度测试 Player#12345 8")
             return
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"⚡ 正在评估 {target_id} 的快速强度指数...")
         if status_text:
@@ -1223,7 +1223,7 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("竞技强度", alias={'竞技强度指数'})
+    @filter.command("竞技强度测试", alias={'竞技强度指数测试'})
     async def competitive_strength(self, event: AstrMessageEvent, arg1: str = "", arg2: str = ""):
         # /竞技强度            /竞技强度 Player#12345         /竞技强度 8（对局数3-12）
         # /竞技强度 Player#12345 8
@@ -1238,7 +1238,7 @@ class OverstatsPlugin(Star):
 
         target_id = await self._get_bnet_id(event, bnet_id)
         if not target_id:
-            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/竞技强度 Player#12345\n或先使用 /绑定 战网ID，示例：/绑定 Player#12345\n可选附加对局数（3-12），如 /竞技强度 Player#12345 8")
+            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/竞技强度测试 Player#12345\n或先使用 /绑定测试 战网ID，示例：/绑定测试 Player#12345\n可选附加对局数（3-12），如 /竞技强度测试 Player#12345 8")
             return
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"🏆 正在评估 {target_id} 的竞技天梯强度指数...")
         if status_text:
@@ -1265,12 +1265,12 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("快速英雄云图", alias={'快速云图'})
+    @filter.command("快速英雄云图测试", alias={'快速云图测试'})
     async def quick_hero_treemap(self, event: AstrMessageEvent, arg1: str = "", arg2: str = ""):
         bnet_id, season = self._parse_treemap_args(arg1, arg2)
         target_id = await self._get_bnet_id(event, bnet_id)
         if not target_id:
-            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/快速英雄云图 Player#12345\n或先使用 /绑定 战网ID，示例：/绑定 Player#12345")
+            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/快速英雄云图测试 Player#12345\n或先使用 /绑定测试 战网ID，示例：/绑定测试 Player#12345")
             return
 
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"📊 正在获取 {target_id} 的快速模式英雄云图...")
@@ -1297,12 +1297,12 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("竞技英雄云图", alias={'竞技云图'})
+    @filter.command("竞技英雄云图测试", alias={'竞技云图测试'})
     async def competitive_hero_treemap(self, event: AstrMessageEvent, arg1: str = "", arg2: str = ""):
         bnet_id, season = self._parse_treemap_args(arg1, arg2)
         target_id = await self._get_bnet_id(event, bnet_id)
         if not target_id:
-            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/竞技英雄云图 Player#12345\n或先使用 /绑定 战网ID，示例：/绑定 Player#12345")
+            yield self._plain_error_result(event, "❌ 请输入战网ID，如：/竞技英雄云图测试 Player#12345\n或先使用 /绑定测试 战网ID，示例：/绑定测试 Player#12345")
             return
 
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"🏆 正在获取 {target_id} 的竞技模式英雄云图...")
@@ -1329,10 +1329,10 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("威能")
+    @filter.command("威能测试")
     async def ow_hero_perk(self, event: AstrMessageEvent, hero_name: str):
         if not hero_name:
-            yield self._plain_error_result(event, "❌ 请输入英雄名称，如：/威能 闪光")
+            yield self._plain_error_result(event, "❌ 请输入英雄名称，如：/威能测试 闪光")
             return
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"🔮 正在提取 {hero_name} 的核心威能数据...")
         if status_text:
@@ -1352,13 +1352,13 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("ow英雄")
+    @filter.command("ow英雄测试")
     async def ow_hero_pick(self, event: AstrMessageEvent, arg1: str = "", arg2: str = "", arg3: str = ""):
-        # /ow英雄 安娜  /ow英雄 安娜 快速  /ow英雄 安娜 大师  /ow英雄 安娜 快速 大师
+        # /ow英雄测试 安娜  /ow英雄测试 安娜 快速  /ow英雄测试 安娜 大师  /ow英雄测试 安娜 快速 大师
         positional, kw = self._extract_keywords([arg1, arg2, arg3])
         hero_name = positional[0] if positional else ""
         if not hero_name:
-            yield self._plain_error_result(event, "❌ 请输入英雄名称，如：/ow英雄 闪光\n可选附加：快速/竞技 模式、青铜~英杰 段位，如 /ow英雄 安娜 快速 大师")
+            yield self._plain_error_result(event, "❌ 请输入英雄名称，如：/ow英雄测试 闪光\n可选附加：快速/竞技 模式、青铜~英杰 段位，如 /ow英雄测试 安娜 快速 大师")
             return
 
         # 默认竞技全段位，可被 快速/竞技 与分段关键词覆盖
@@ -1390,7 +1390,7 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("商店", alias={'ow商店'})
+    @filter.command("商店测试", alias={'ow商店测试'})
     async def ow_shop(self, event: AstrMessageEvent):
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, "🛍️ 正在获取今日精选商店皮肤商品...")
         if status_text:
@@ -1410,7 +1410,7 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("ow赛事", alias={'赛事'})
+    @filter.command("ow赛事测试", alias={'赛事测试'})
     async def ow_esports(self, event: AstrMessageEvent):
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, "🎮 正在从 Pandascore 获取实时赛事对阵...")
         if status_text:
@@ -1430,9 +1430,9 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("获取段位分布")
+    @filter.command("获取段位分布测试")
     async def get_rank_distribution(self, event: AstrMessageEvent, arg1: str = "", arg2: str = ""):
-        # /获取段位分布        /获取段位分布 快速       /获取段位分布 快速 大师       /获取段位分布 大师
+        # /获取段位分布测试        /获取段位分布测试 快速       /获取段位分布测试 快速 大师       /获取段位分布测试 大师
         _positional, kw = self._extract_keywords([arg1, arg2])
         game_mode = kw.get("game_mode", "competitive")
         mmr = kw.get("mmr", "all")
@@ -1459,7 +1459,7 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("ow活动", alias={'活动'})
+    @filter.command("ow活动测试", alias={'活动测试'})
     async def ow_activities(self, event: AstrMessageEvent):
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, "🎉 正在拉取当前版本限时节日/赛季大活动公告卡片...")
         if status_text:
@@ -1481,9 +1481,9 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("banpick", alias={'全英雄排行'})
+    @filter.command("banpick测试", alias={'全英雄排行测试'})
     async def ban_pick_stats(self, event: AstrMessageEvent, arg1: str = "", arg2: str = ""):
-        # /banpick        /banpick 快速       /banpick 快速 黄金       /banpick 黄金
+        # /banpick测试        /banpick测试 快速       /banpick测试 快速 黄金       /banpick测试 黄金
         _positional, kw = self._extract_keywords([arg1, arg2])
         game_mode = kw.get("game_mode", "competitive")
         mmr = kw.get("mmr", "all")
@@ -1510,7 +1510,7 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("mappick")
+    @filter.command("mappick测试")
     async def map_pick_stats(self, event: AstrMessageEvent):
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, "🗺️ 正在从最新版本补丁中检索当前赛季地图池与轮换出场...")
         if status_text:
@@ -1530,7 +1530,7 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("皮肤搜索")
+    @filter.command("皮肤搜索测试")
     async def skin_search(self, event: AstrMessageEvent, keyword: str = ""):
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"🔍 正在检索包含关键词【{keyword or '最新'}】的精选上架皮肤商品卡片...")
         if status_text:
@@ -1550,11 +1550,11 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("ow更新", alias={'版本更新'})
+    @filter.command("ow更新测试", alias={'版本更新测试'})
     async def ow_patch_notes(self, event: AstrMessageEvent, kind: str = "latest"):
         valid_kinds = ["latest", "small", "big"]
         if kind not in valid_kinds:
-            yield self._plain_error_result(event, "❌ 参数错误。支持的日志类型：latest, small, big\n例如：/ow更新 small")
+            yield self._plain_error_result(event, "❌ 参数错误。支持的日志类型：latest, small, big\n例如：/ow更新测试 small")
             return
 
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"📰 正在拉取外服 {kind} 更新日志卡片...")
@@ -1575,10 +1575,10 @@ class OverstatsPlugin(Star):
         finally:
             await self._finalize_business_status_prompt(prompt_token, success)
 
-    @filter.command("省榜", alias={'排行'})
+    @filter.command("省榜测试", alias={'排行测试'})
     async def ow_rank_leaderboard(self, event: AstrMessageEvent, province: str, role: str):
         if not province or not role:
-            yield self._plain_error_result(event, "❌ 请输入省份名称 and 职责位置，例如：/省榜 北京 tank\n(支持的位置: tank / dps / healer / open)")
+            yield self._plain_error_result(event, "❌ 请输入省份名称 and 职责位置，例如：/省榜测试 北京 tank\n(支持的位置: tank / dps / healer / open)")
             return
 
         status_text, prompt_token, _maintenance_stop = await self._prepare_business_status_prompt(event, f"🏆 正在获取 {province} 地区 【{role}】 位置的大神天梯省榜...")
@@ -1602,13 +1602,13 @@ class OverstatsPlugin(Star):
             await self._finalize_business_status_prompt(prompt_token, success)
 
     @filter.permission_type(filter.PermissionType.ADMIN)
-    @filter.command("维护")
+    @filter.command("维护测试")
     async def maintenance_cmd(self, event: AstrMessageEvent, action: str = ""):
         """设置或取消维护模式（仅 AstrBot 管理员可用）
-        用法：/维护 内容 或 /维护 取消
+        用法：/维护测试 内容 或 /维护测试 取消
         """
         if not action:
-            yield event.plain_result("❌ 请输入维护内容，如：/维护 网易大神维护中，服务暂停，恢复时间未知\n取消维护：/维护 取消")
+            yield event.plain_result("❌ 请输入维护内容，如：/维护测试 网易大神维护中，服务暂停，恢复时间未知\n取消维护：/维护测试 取消")
             return
 
         if action in ("取消", "关闭", "关", "off"):
@@ -1616,9 +1616,9 @@ class OverstatsPlugin(Star):
             yield event.plain_result("✅ 维护模式已关闭")
             return
 
-        # 从完整消息文本中提取 /维护 之后的所有内容（支持空格）
+        # 从完整消息文本中提取 /维护测试 之后的所有内容（支持空格）
         msg = (event.message_str or "").strip()
-        for prefix in ("/维护", "维护"):
+        for prefix in ("/维护测试", "维护测试"):
             if msg.startswith(prefix):
                 full_content = msg[len(prefix):].strip()
                 if full_content and full_content not in ("取消", "关闭", "关", "off"):
@@ -1629,7 +1629,7 @@ class OverstatsPlugin(Star):
         yield event.plain_result(f"✅ 维护模式已开启，内容：{action}")
 
     @filter.permission_type(filter.PermissionType.ADMIN)
-    @filter.command("ow连接测试")
+    @filter.command("ow连接测试测试")
     async def connection_test_cmd(self, event: AstrMessageEvent):
         """测试 Overstats 后端连接（仅 AstrBot 管理员可用）"""
         # 从 base_url 构建健康检查地址：去掉 /api/v2 尾部，加上 /healthz
@@ -1658,7 +1658,7 @@ class OverstatsPlugin(Star):
     # ==================== 一键部署指令（仅 auto 模式生效） ==================== #
 
     @filter.permission_type(filter.PermissionType.ADMIN)
-    @filter.command("ow部署")
+    @filter.command("ow部署测试")
     async def ow_deploy_cmd(self, event: AstrMessageEvent):
         """一键部署 Overstats 后端（仅 AstrBot 管理员可用，auto 模式生效）"""
         if not self.deploy_manager.is_auto_mode:
@@ -1683,7 +1683,7 @@ class OverstatsPlugin(Star):
         yield event.plain_result("\n".join(lines))
 
     @filter.permission_type(filter.PermissionType.ADMIN)
-    @filter.command("ow部署状态")
+    @filter.command("ow部署状态测试")
     async def ow_deploy_status_cmd(self, event: AstrMessageEvent):
         """查看后端部署状态（仅 AstrBot 管理员可用）"""
         status = await self.deploy_manager.get_status()
@@ -1721,7 +1721,7 @@ class OverstatsPlugin(Star):
         yield event.plain_result("\n".join(lines))
 
     @filter.permission_type(filter.PermissionType.ADMIN)
-    @filter.command("ow更新后端")
+    @filter.command("ow更新后端测试")
     async def ow_update_backend_cmd(self, event: AstrMessageEvent):
         """更新后端代码并重启（仅 AstrBot 管理员可用，auto 模式生效）"""
         if not self.deploy_manager.is_auto_mode:
@@ -1742,7 +1742,7 @@ class OverstatsPlugin(Star):
         yield event.plain_result("\n".join(lines))
 
     @filter.permission_type(filter.PermissionType.ADMIN)
-    @filter.command("ow停止后端")
+    @filter.command("ow停止后端测试")
     async def ow_stop_backend_cmd(self, event: AstrMessageEvent):
         """停止后端进程（仅 AstrBot 管理员可用，auto 模式生效）"""
         if not self.deploy_manager.is_auto_mode:
@@ -1754,7 +1754,7 @@ class OverstatsPlugin(Star):
         yield event.plain_result(f"{icon} {result.message}")
 
     @filter.permission_type(filter.PermissionType.ADMIN)
-    @filter.command("ow重启后端")
+    @filter.command("ow重启后端测试")
     async def ow_restart_backend_cmd(self, event: AstrMessageEvent):
         """重启后端进程（仅 AstrBot 管理员可用，auto 模式生效）"""
         if not self.deploy_manager.is_auto_mode:
@@ -1774,7 +1774,7 @@ class OverstatsPlugin(Star):
         yield event.plain_result("\n".join(lines))
 
     @filter.permission_type(filter.PermissionType.ADMIN)
-    @filter.command("ow部署日志")
+    @filter.command("ow部署日志测试")
     async def ow_deploy_logs_cmd(self, event: AstrMessageEvent):
         """查看后端运行日志（仅 AstrBot 管理员可用，auto 模式生效）"""
         if not self.deploy_manager.is_auto_mode:
@@ -1791,7 +1791,7 @@ class OverstatsPlugin(Star):
         yield event.plain_result("\n".join(lines))
 
     @filter.permission_type(filter.PermissionType.ADMIN)
-    @filter.command("ow卸载后端")
+    @filter.command("ow卸载后端测试")
     async def ow_uninstall_backend_cmd(self, event: AstrMessageEvent):
         """卸载 Overstats 后端（仅 AstrBot 管理员可用，auto 模式生效）。
 
@@ -1827,17 +1827,17 @@ class OverstatsPlugin(Star):
 
         lines.append("")
         lines.append("📋 卸载选项：")
-        lines.append("• 回复 /ow卸载后端 确认 — 删除全部（代码+venv+数据库）")
-        lines.append("• 回复 /ow卸载后端 仅代码 — 仅删除后端代码（保留venv）")
-        lines.append("• 回复 /ow卸载后端 仅venv — 仅删除虚拟环境（保留代码）")
-        lines.append("• 回复 /ow卸载后端 强制 — 强制删除全部（进程无法停止时使用）")
+        lines.append("• 回复 /ow卸载后端测试 确认 — 删除全部（代码+venv+数据库）")
+        lines.append("• 回复 /ow卸载后端测试 仅代码 — 仅删除后端代码（保留venv）")
+        lines.append("• 回复 /ow卸载后端测试 仅venv — 仅删除虚拟环境（保留代码）")
+        lines.append("• 回复 /ow卸载后端测试 强制 — 强制删除全部（进程无法停止时使用）")
         lines.append("")
-        lines.append("❗ 卸载后如需重新使用，请重新执行 /ow部署")
+        lines.append("❗ 卸载后如需重新使用，请重新执行 /ow部署测试")
 
         yield event.plain_result("\n".join(lines))
 
     @filter.permission_type(filter.PermissionType.ADMIN)
-    @filter.command("ow卸载后端执行")
+    @filter.command("ow卸载后端执行测试")
     async def ow_uninstall_backend_exec_cmd(self, event: AstrMessageEvent, mode: str = "all"):
         """执行后端卸载（仅 AstrBot 管理员可用）。
 
@@ -1887,9 +1887,9 @@ class OverstatsPlugin(Star):
         lines.extend(result.details)
         yield event.plain_result("\n".join(lines))
 
-    @filter.command("群设置")
+    @filter.command("群设置测试")
     async def group_config_cmd(self, event: AstrMessageEvent, action: str = "", value: str = ""):
-        """查看/切换群组功能配置: /群设置 或 /群设置 提示 开|关 或 /群设置 追加提示 开|关"""
+        """查看/切换群组功能配置: /群设置测试 或 /群设置测试 提示 开|关 或 /群设置测试 追加提示 开|关"""
         if not self._is_group_message(event):
             yield event.plain_result("⚠️ 此命令仅支持在群聊中使用")
             return
@@ -1912,8 +1912,8 @@ class OverstatsPlugin(Star):
 💡 追加交互提示: {an_status}
 
 管理命令（仅管理员可用）：
-• <qqbot-cmd-input text="/群设置 提示 开 " show="/群设置 提示 开" reference="false" /> / <qqbot-cmd-input text="/群设置 提示 关 " show="/群设置 提示 关" reference="false" />
-• <qqbot-cmd-input text="/群设置 追加提示 开 " show="/群设置 追加提示 开" reference="false" /> / <qqbot-cmd-input text="/群设置 追加提示 关 " show="/群设置 追加提示 关" reference="false" />"""
+• <qqbot-cmd-input text="/群设置测试 提示 开 " show="/群设置测试 提示 开" reference="false" /> / <qqbot-cmd-input text="/群设置测试 提示 关 " show="/群设置测试 提示 关" reference="false" />
+• <qqbot-cmd-input text="/群设置测试 追加提示 开 " show="/群设置测试 追加提示 开" reference="false" /> / <qqbot-cmd-input text="/群设置测试 追加提示 关 " show="/群设置测试 追加提示 关" reference="false" />"""
             yield event.plain_result(self._format_markdown_by_platform(event, text))
             return
 
@@ -1939,7 +1939,7 @@ class OverstatsPlugin(Star):
             return
 
         if not value:
-            yield event.plain_result(f"❌ 请指定操作: 开 或 关\n示例: /群设置 {action} 开")
+            yield event.plain_result(f"❌ 请指定操作: 开 或 关\n示例: /群设置测试 {action} 开")
             return
 
         enabled = action_map.get(value)
@@ -1953,7 +1953,7 @@ class OverstatsPlugin(Star):
         status_text = "✅ 已开启" if enabled else "❌ 已关闭"
         yield event.plain_result(f"✅ 群组 {group_id} 的【{feature_names[feature_key]}】功能已{status_text}")
 
-    @filter.command("管理")
+    @filter.command("管理测试")
     async def admin_menu(self, event: AstrMessageEvent):
         """管理员维护指令菜单（仅 Bot 管理员或群主/群管理员可用）"""
         if not self._is_group_admin(event):
@@ -1963,45 +1963,45 @@ class OverstatsPlugin(Star):
         text = """🛠️ 管理员维护指令菜单
 
 🔧 **维护管理：**
-• <qqbot-cmd-input text="/维护 " show="/维护 内容" reference="false" /> 开启维护模式（如：/维护 服务升级中，暂停服务）
-• <qqbot-cmd-input text="/维护 取消 " show="/维护 取消" reference="false" /> 关闭维护模式
+• <qqbot-cmd-input text="/维护测试 " show="/维护测试 内容" reference="false" /> 开启维护模式（如：/维护测试 服务升级中，暂停服务）
+• <qqbot-cmd-input text="/维护测试 取消 " show="/维护测试 取消" reference="false" /> 关闭维护模式
 
 ⚙️ **群组配置：**
-• <qqbot-cmd-input text="/群设置 " show="/群设置" reference="false" /> 查看当前群组功能配置
-• <qqbot-cmd-input text="/群设置 提示 开 " show="/群设置 提示 开" reference="false" /> / <qqbot-cmd-input text="/群设置 提示 关 " show="/群设置 提示 关" reference="false" /> 切换首次提示后不再提示
-• <qqbot-cmd-input text="/群设置 追加提示 开 " show="/群设置 追加提示 开" reference="false" /> / <qqbot-cmd-input text="/群设置 追加提示 关 " show="/群设置 追加提示 关" reference="false" /> 切换追加交互提示
+• <qqbot-cmd-input text="/群设置测试 " show="/群设置测试" reference="false" /> 查看当前群组功能配置
+• <qqbot-cmd-input text="/群设置测试 提示 开 " show="/群设置测试 提示 开" reference="false" /> / <qqbot-cmd-input text="/群设置测试 提示 关 " show="/群设置测试 提示 关" reference="false" /> 切换首次提示后不再提示
+• <qqbot-cmd-input text="/群设置测试 追加提示 开 " show="/群设置测试 追加提示 开" reference="false" /> / <qqbot-cmd-input text="/群设置测试 追加提示 关 " show="/群设置测试 追加提示 关" reference="false" /> 切换追加交互提示
 
 🔌 **系统诊断（所有模式通用）：**
-• <qqbot-cmd-input text="/ow连接测试 " show="/ow连接测试" reference="false" /> 测试 Overstats 后端连接状态
-• <qqbot-cmd-input text="/ow部署状态 " show="/ow部署状态" reference="false" /> 查看后端接入模式与运行状态
+• <qqbot-cmd-input text="/ow连接测试测试 " show="/ow连接测试测试" reference="false" /> 测试 Overstats 后端连接状态
+• <qqbot-cmd-input text="/ow部署状态测试 " show="/ow部署状态测试" reference="false" /> 查看后端接入模式与运行状态
 
 🚀 **一键部署（仅 auto 托管模式）：**
-• <qqbot-cmd-input text="/ow部署 " show="/ow部署" reference="false" /> 一键部署后端（首次使用必执行）
-• <qqbot-cmd-input text="/ow更新后端 " show="/ow更新后端" reference="false" /> 拉取最新代码并重启（跟进原项目更新）
-• <qqbot-cmd-input text="/ow停止后端 " show="/ow停止后端" reference="false" /> 停止后端进程
-• <qqbot-cmd-input text="/ow重启后端 " show="/ow重启后端" reference="false" /> 重启后端（修改配置后需执行）
-• <qqbot-cmd-input text="/ow部署日志 " show="/ow部署日志" reference="false" /> 查看后端运行日志
+• <qqbot-cmd-input text="/ow部署测试 " show="/ow部署测试" reference="false" /> 一键部署后端（首次使用必执行）
+• <qqbot-cmd-input text="/ow更新后端测试 " show="/ow更新后端测试" reference="false" /> 拉取最新代码并重启（跟进原项目更新）
+• <qqbot-cmd-input text="/ow停止后端测试 " show="/ow停止后端测试" reference="false" /> 停止后端进程
+• <qqbot-cmd-input text="/ow重启后端测试 " show="/ow重启后端测试" reference="false" /> 重启后端（修改配置后需执行）
+• <qqbot-cmd-input text="/ow部署日志测试 " show="/ow部署日志测试" reference="false" /> 查看后端运行日志
 
 🗑️ **后端卸载（仅 auto 托管模式）：**
-• <qqbot-cmd-input text="/ow卸载后端 " show="/ow卸载后端" reference="false" /> 预览卸载影响（空间/数据库/进程）
-• <qqbot-cmd-input text="/ow卸载后端执行 确认 " show="/ow卸载后端执行 确认" reference="false" /> 删除全部后端资源（代码+venv+数据库）
-• <qqbot-cmd-input text="/ow卸载后端执行 仅代码 " show="/ow卸载后端执行 仅代码" reference="false" /> 仅删除后端代码（保留venv）
-• <qqbot-cmd-input text="/ow卸载后端执行 强制 " show="/ow卸载后端执行 强制" reference="false" /> 强制删除（进程无法停止时使用）
+• <qqbot-cmd-input text="/ow卸载后端测试 " show="/ow卸载后端测试" reference="false" /> 预览卸载影响（空间/数据库/进程）
+• <qqbot-cmd-input text="/ow卸载后端执行测试 确认 " show="/ow卸载后端执行测试 确认" reference="false" /> 删除全部后端资源（代码+venv+数据库）
+• <qqbot-cmd-input text="/ow卸载后端执行测试 仅代码 " show="/ow卸载后端执行测试 仅代码" reference="false" /> 仅删除后端代码（保留venv）
+• <qqbot-cmd-input text="/ow卸载后端执行测试 强制 " show="/ow卸载后端执行测试 强制" reference="false" /> 强制删除（进程无法停止时使用）
 
 💡 维护模式开启后，所有指令将直接返回维护内容，不再执行业务逻辑。
 💡 一键部署指令需在配置面板切换为 auto 模式后使用，配置修改后需重载插件生效。
 💡 后端卸载与插件卸载相互独立，卸载后端不影响插件其他功能（manual 模式仍可用）。"""
         yield event.plain_result(self._format_markdown_by_platform(event, text))
 
-    @filter.command("绝活榜", alias={'英雄省榜'})
+    @filter.command("绝活榜测试", alias={'英雄省榜测试'})
     async def ow_hero_leaderboard(self, event: AstrMessageEvent, province: str, hero: str, arg3: str = ""):
-        # /绝活榜 北京 猎空        /绝活榜 北京 猎空 开放（开放=开放队列模式）
+        # /绝活榜测试 北京 猎空        /绝活榜测试 北京 猎空 开放（开放=开放队列模式）
         _positional, kw = self._extract_keywords([province, hero, arg3])
         # 关键词识别后还原省/英雄（关键词被剔除，剩下的前两个就是省份与英雄）
         province = _positional[0] if len(_positional) >= 1 else province
         hero = _positional[1] if len(_positional) >= 2 else hero
         if not province or not hero:
-            yield self._plain_error_result(event, "❌ 请输入省份和英雄名称，例如：/绝活榜 北京 猎空\n可选附加 开放（开放队列模式），如 /绝活榜 北京 猎空 开放")
+            yield self._plain_error_result(event, "❌ 请输入省份和英雄名称，例如：/绝活榜测试 北京 猎空\n可选附加 开放（开放队列模式），如 /绝活榜测试 北京 猎空 开放")
             return
 
         mode = kw.get("lb_mode", "preset")
